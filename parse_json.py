@@ -1,4 +1,5 @@
 import json
+import pymongo
 
 def get_json_dict(json_file_name):
     with open(json_file_name, 'r') as f:
@@ -7,6 +8,10 @@ def get_json_dict(json_file_name):
 
 starships = get_json_dict("starships.json")
 people = get_json_dict("people.json")
+
+client = pymongo.MongoClient()
+db = client["starwars"]
+
 
 # print(type(get_json_dict("starships.json")[0]))
 
@@ -25,9 +30,18 @@ for i in starships:
     if i["pilots"]:
         # print(i["name"], i["pilots"])
         print(f"Ship Name: {i["name"]}")
+        pilots = []
         for j in i["pilots"]:
-            print(get_item(*parse_url(j))["name"])
+            name = get_item(*parse_url(j))["name"]
+            # print(f"Pilot Name: {name}")
+            object_id = db.characters.find_one({"name": name})["_id"]
+            # print(f"Object ID: {object_id}")
+            pilots.append(object_id)
+        print(f"Pilots: {pilots}")
 
 
-
+luke = db.characters.find({"name" : "Luke Skywalker"})
+print(luke)
 # function_to_do_thing()
+
+client.close()
