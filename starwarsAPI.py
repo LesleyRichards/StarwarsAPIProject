@@ -8,7 +8,6 @@ def starships_fetch_and_save_swapi_data(req_col):
         response = requests.get(url)
         response.raise_for_status()
         data = response.json()
-        print(data)
 
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=4)
