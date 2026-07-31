@@ -8,18 +8,20 @@ A Python project that fetches Star Wars dataset collections (people and starship
 
 ```text
 StarwarsAPIProject/
-├── .env                        # Environment variables (ignored by Git)
-├── .env.example                # Sample environment configuration file
-├── .gitignore                  # Git ignore rules (.env, __pycache__, etc.)
-├── json_file_handler.py        # Generic file handler for reading and writing JSON data
-├── main.py                     # Entry point orchestrating API fetching, processing, and DB queries
-├── star_wars_api.py            # API client for fetching Star Wars resources (SWAPI)
-├── star_wars_data_processor.py # Business logic to sync API data and map pilot URLs to Mongo ObjectIDs
-├── star_wars_repository.py     # MongoDB interface using PyMongo (fetches maps, upserts starships)
-├── starwars_test.py            # Unit test suite with mocks (unittest)
-├── people.json                 # Cached SWAPI people collection (generated)
-├── starships.json              # Cached SWAPI starships collection (generated)
-└── README.md                   # Project documentation
+├── src/
+│   ├── json_file_handler.py        # Generic file handler for reading and writing JSON data
+│   ├── main.py                     # Entry point orchestrating API fetching, processing, and DB queries
+│   ├── star_wars_api.py            # API client for fetching Star Wars resources (SWAPI)
+│   ├── star_wars_data_processor.py # Business logic to sync API data and map pilot URLs to Mongo ObjectIDs
+│   └── star_wars_repository.py     # MongoDB interface using PyMongo (fetches maps, upserts starships)
+├── test/
+│   └── starwars_test.py            # Unit test suite with mocks (unittest)
+├── .env                            # Environment variables (ignored by Git)
+├── .env.example                    # Sample environment configuration file
+├── .gitignore                      # Git ignore rules (.env, __pycache__, etc.)
+├── people.json                     # Cached SWAPI people collection (generated)
+├── starships.json                  # Cached SWAPI starships collection (generated)
+└── README.md                       # Project documentation
 ```
 
 ---
@@ -44,7 +46,7 @@ StarwarsAPIProject/
 
 2. **Install required dependencies:**
    ```powershell
-   pip install requests pymongo python-dotenv
+   pip install -r requirements.txt
    ```
 
 3. **Configure Environment Variables:**
@@ -69,14 +71,14 @@ StarwarsAPIProject/
 Execute `main.py` to sync local JSON caches, parse relationships, upsert starship pilot mapping into MongoDB, and view final aggregated output:
 
 ```powershell
-python main.py
+python src/main.py
 ```
 
 ### Run Unit Tests
 To run the full suite of unit tests with zero side effects (using `unittest` and `unittest.mock`):
 
 ```powershell
-python starwars_test.py
+python -m unittest discover -s test -p "*_test.py"
 ```
 
 ## Tech Stack
