@@ -6,8 +6,8 @@ load_dotenv()
 
 class StarWarsRepository:
     def __init__(self, connection_uri=None, db_name=None):
-        uri = connection_uri or os.getenv("MONGO_URI", "mongodb://localhost:27017/")
-        name = db_name or os.getenv("MONGO_DB_NAME", "starwars")
+        uri = connection_uri or os.getenv("MONGO_URI")
+        name = db_name or os.getenv("MONGO_DB_NAME")
         self.client = pymongo.MongoClient(uri)
         self.db = self.client[name]
 
