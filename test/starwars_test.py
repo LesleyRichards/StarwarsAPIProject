@@ -1,10 +1,10 @@
 import unittest
 from unittest.mock import patch, mock_open, MagicMock
 
-from json_file_handler import JSONFileHandler
-from star_wars_api import StarWarsAPIClient
-from star_wars_data_processor import StarWarsDataProcessor
-from star_wars_repository import StarWarsRepository
+from src.json_file_handler import JSONFileHandler
+from src.star_wars_api import StarWarsAPIClient
+from src.star_wars_data_processor import StarWarsDataProcessor
+from src.star_wars_repository import StarWarsRepository
 
 
 class TestJSONFileHandler(unittest.TestCase):
