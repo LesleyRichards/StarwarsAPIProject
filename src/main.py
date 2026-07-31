@@ -1,7 +1,7 @@
 ﻿import json
-from src.star_wars_api import StarWarsAPIClient
-from src.star_wars_repository import StarWarsRepository
-from src.star_wars_data_processor import StarWarsDataProcessor
+from star_wars_api import StarWarsAPIClient
+from star_wars_repository import StarWarsRepository
+from star_wars_data_processor import StarWarsDataProcessor
 
 if __name__ == "__main__":
     api = StarWarsAPIClient()
