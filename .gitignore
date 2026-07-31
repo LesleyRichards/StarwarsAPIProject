@@ -1,3 +1,4 @@
 *.toml
 *.json
-*.lock .env
+*.lock
+.env
