@@ -1,9 +1,13 @@
 import json
 import requests
 
+
+
+
 def starships_fetch_and_save_swapi_data(req_col):
     filename = f"{req_col}.json"
     url = f"https://swapi.info/api/{req_col}"
+
     try:
         response = requests.get(url)
         response.raise_for_status()
@@ -23,7 +27,6 @@ def starships_fetch_and_save_swapi_data(req_col):
         return None
 
 req_col_list = ["starships", "people"]
-
 
 for col in req_col_list:
     starships_fetch_and_save_swapi_data(col)
