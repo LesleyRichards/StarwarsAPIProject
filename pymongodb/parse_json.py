@@ -39,8 +39,10 @@ for i in starships:
         else:
             print(f"Pilot not found: {name}")
 
-    starship = i.copy()
-    starship["pilots"] = pilots
+    starship = {
+        "name": i["name"],
+        "pilots": pilots
+    }
 
     db.starships.update_one(
         {"name": i["name"]},
@@ -48,19 +50,27 @@ for i in starships:
         upsert=True
     )
 
-print("Starships:", db.starships.count_documents({}))
+pipeline = [
+    {
+        "$lookup": {
+            "from": "characters",
+            "localField": "pilots",
+            "foreignField": "_id",
+            "as": "pilot_details"
+        }
+    },
+    {
+        "$project": {
+            "_id": 0,
+            "starship": "$name",
+            "pilots": "$pilot_details.name"
+        }
+    }
+]
 
-client.close()
+results = db.starships.aggregate(pipeline)
 
-#             db
-#             object_id = db.characters.find_one({"name": name})["_id"]
-#             # print(f"Object ID: {object_id}")
-#             pilots.append(object_id)
-#         print(f"Pilots: {pilots}")
-#
-#
-# luke = db.characters.find({"name" : "Luke Skywalker"})
-# print(luke)
-# # function_to_do_thing()
+for result in results:
+    print(result)
 
 client.close()
