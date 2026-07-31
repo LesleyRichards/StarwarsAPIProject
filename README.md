@@ -8,14 +8,18 @@ A Python project that fetches Star Wars dataset collections (people and starship
 
 ```text
 StarwarsAPIProject/
-├── .env                  # Environment variables (ignored by Git)
-├── .env.example          # Sample environment configuration file
-├── .gitignore            # Git ignore rules (.env, __pycache__, etc.)
-├── fetch_data.py         # Fetches SWAPI data and saves JSON files locally
-├── process_data.py       # Parses JSON files & matches pilots with MongoDB ObjectIDs
-├── people.json           # Cached SWAPI people collection (generated)
-├── starships.json        # Cached SWAPI starships collection (generated)
-└── README.md             # Project documentation
+├── .env                        # Environment variables (ignored by Git)
+├── .env.example                # Sample environment configuration file
+├── .gitignore                  # Git ignore rules (.env, __pycache__, etc.)
+├── json_file_handler.py        # Generic file handler for reading and writing JSON data
+├── main.py                     # Entry point orchestrating API fetching, processing, and DB queries
+├── star_wars_api.py            # API client for fetching Star Wars resources (SWAPI)
+├── star_wars_data_processor.py # Business logic to sync API data and map pilot URLs to Mongo ObjectIDs
+├── star_wars_repository.py     # MongoDB interface using PyMongo (fetches maps, upserts starships)
+├── starwars_test.py            # Unit test suite with mocks (unittest)
+├── people.json                 # Cached SWAPI people collection (generated)
+├── starships.json              # Cached SWAPI starships collection (generated)
+└── README.md                   # Project documentation
 ```
 
 ---
@@ -61,18 +65,18 @@ StarwarsAPIProject/
 
 ## How to Run
 
-### Step 1: Fetch SWAPI Data
-Run `fetch_data.py` to pull the latest `starships` and `people` endpoints from the API and save them as local JSON files:
+### Run the Main Pipeline
+Execute `main.py` to sync local JSON caches, parse relationships, upsert starship pilot mapping into MongoDB, and view final aggregated output:
 
 ```powershell
-python fetch_data.py
+python main.py
 ```
 
-### Step 2: Process & Map Relationships in MongoDB
-Run `process_data.py` to read the cached JSON files, resolve pilot API links to character names, and retrieve their corresponding MongoDB `_id`s from the `starwars.characters` collection:
+### Run Unit Tests
+To run the full suite of unit tests with zero side effects (using `unittest` and `unittest.mock`):
 
 ```powershell
-python process_data.py
+python starwars_test.py
 ```
 
 ## Tech Stack
